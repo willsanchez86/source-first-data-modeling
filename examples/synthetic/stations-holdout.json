@@ -1,0 +1,4 @@
+[
+  {"id":"s3","label":"East","meta":{"capacity":4},"tags":["b"]},
+  {"id":"s4","label":"West","meta":null,"tags":[]}
+]

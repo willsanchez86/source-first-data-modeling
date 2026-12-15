@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "relationships",
+  "type": "object",
+  "properties": {
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "enum": [
+              "supported",
+              "provisional",
+              "unresolved",
+              "contradicted"
+            ]
+          },
+          "left": {
+            "type": "object",
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "selector": {
+                "type": "object",
+                "properties": {
+                  "resource": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "pattern": "^(|/.*)$"
+                  }
+                },
+                "required": [
+                  "resource",
+                  "pattern"
+                ],
+                "additionalProperties": false
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(|/.*)$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "entity_id",
+              "role",
+              "selector",
+              "fields",
+              "scope"
+            ],
+            "additionalProperties": false
+          },
+          "right": {
+            "type": "object",
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "selector": {
+                "type": "object",
+                "properties": {
+                  "resource": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "pattern": "^(|/.*)$"
+                  }
+                },
+                "required": [
+                  "resource",
+                  "pattern"
+                ],
+                "additionalProperties": false
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(|/.*)$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "entity_id",
+              "role",
+              "selector",
+              "fields",
+              "scope"
+            ],
+            "additionalProperties": false
+          },
+          "interpretation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "optionality": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identity_dependency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "temporal_semantics": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permitted_cardinality": {
+            "const": "unknown"
+          },
+          "association_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(|/.*)$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "capture_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(|/.*)$"
+                }
+              },
+              "required": [
+                "capture_id",
+                "pointer"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": false
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "counterexamples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "capture_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(|/.*)$"
+                }
+              },
+              "required": [
+                "capture_id",
+                "pointer"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "unresolved_questions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "meaning",
+          "confidence",
+          "left",
+          "right",
+          "interpretation",
+          "optionality",
+          "identity_dependency",
+          "temporal_semantics",
+          "permitted_cardinality",
+          "association_attributes",
+          "evidence",
+          "alternatives",
+          "counterexamples",
+          "unresolved_questions"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "author",
+    "notes",
+    "relationships"
+  ],
+  "additionalProperties": false
+}

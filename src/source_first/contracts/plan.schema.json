@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plan",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_mode": {
+      "enum": [
+        "human-only",
+        "llm-assisted"
+      ]
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameters": {
+            "type": "string",
+            "minLength": 1
+          },
+          "min_discovery": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "min_repeat": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "min_holdout": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "map_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(|/.*)$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "sampling_notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "locator",
+          "parameters",
+          "min_discovery",
+          "min_repeat",
+          "min_holdout",
+          "sampling_notes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    },
+    "coverage_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risk": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "check_id",
+          "reason",
+          "risk"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "source",
+    "boundary",
+    "review_mode",
+    "resources",
+    "coverage_exceptions"
+  ],
+  "additionalProperties": false
+}

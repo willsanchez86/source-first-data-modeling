@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "profile",
+  "type": "object",
+  "properties": {
+    "cohorts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "discovery",
+          "repeat",
+          "holdout"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{24}$"
+          },
+          "resource": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "pattern": {
+            "type": "string",
+            "pattern": "^(|/.*)$"
+          },
+          "occurrences": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "types": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "distinct_scalars": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "capture_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "null_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "empty": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "capture_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(|/.*)$"
+                }
+              },
+              "required": [
+                "capture_id",
+                "pointer"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": false
+          },
+          "length_min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "length_max": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "numeric_min": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "numeric_max": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "arrays_with_duplicates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "object_key_sets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 0,
+                  "uniqueItems": false
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "keys",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "parent_object_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing_from_parent_objects": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "resource",
+          "pattern",
+          "occurrences",
+          "types",
+          "distinct_scalars",
+          "capture_count",
+          "null_count",
+          "empty",
+          "examples",
+          "length_min",
+          "length_max",
+          "numeric_min",
+          "numeric_max",
+          "arrays_with_duplicates",
+          "object_key_sets",
+          "parent_object_count",
+          "missing_from_parent_objects"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "cohorts",
+    "paths"
+  ],
+  "additionalProperties": false
+}

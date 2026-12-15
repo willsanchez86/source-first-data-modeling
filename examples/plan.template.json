@@ -1,0 +1,18 @@
+{
+  "source": "Replace with source name",
+  "boundary": "Declare accessible interface, version, permissions and explicit exclusions",
+  "review_mode": "llm-assisted",
+  "resources": [
+    {
+      "id": "records",
+      "locator": "Sanitized route or export name",
+      "parameters": "Document request parameters, prerequisites, pagination and retrieval limits",
+      "min_discovery": 2,
+      "min_repeat": 1,
+      "min_holdout": 1,
+      "map_paths": [],
+      "sampling_notes": "Proposed sample targets; describe independent populations, variants, repeat intervals and holdout selection. Adjust to source evidence."
+    }
+  ],
+  "coverage_exceptions": []
+}

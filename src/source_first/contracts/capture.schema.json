@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "capture",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "resource": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "cohort": {
+      "enum": [
+        "discovery",
+        "repeat",
+        "holdout"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "format": {
+      "enum": [
+        "json",
+        "csv",
+        "ndjson"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "error"
+      ]
+    },
+    "http_status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "parse_status": {
+      "enum": [
+        "valid",
+        "invalid"
+      ]
+    },
+    "file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "enum": [
+            "object",
+            "array",
+            "string",
+            "integer",
+            "decimal",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "count": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "acquisition_basis": {
+      "enum": [
+        "operator-supplied",
+        "http-request",
+        "import-time-only"
+      ]
+    },
+    "observation_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "response_headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "resource",
+    "cohort",
+    "context",
+    "locator",
+    "acquired_at",
+    "recorded_at",
+    "format",
+    "status",
+    "parse_status",
+    "file",
+    "bytes",
+    "sha256",
+    "shape",
+    "count",
+    "acquisition_basis"
+  ],
+  "additionalProperties": false
+}
