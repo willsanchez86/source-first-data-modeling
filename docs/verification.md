@@ -1,5 +1,7 @@
 # Verification and test results
 
+## Historical source-modeling verification (0.1.0a1)
+
 Verification performed on the supplied archive's implementation in a Linux Python 3.13.5 environment, using already installed Python dependencies. This is not a hosted CI run or an external audit.
 
 | Check | Observed result |
@@ -30,3 +32,20 @@ Observed in a local Linux Python 3.12 environment, not a hosted CI run:
 | Actual LLM evaluations | Not run; synthetic challenge fixtures and scorer supplied |
 
 Two live-MySQL GitHub Actions jobs are included for a synthetic greenfield build and an additive brownfield build with an existing fixture master table. They must complete successfully before considering the real-database path verified. The 3NF and BCNF results are relative to approved functional dependencies; higher-form proofs and production migration safety are outside the implementation.
+
+
+## Documentation refresh for 0.2.0
+
+Revalidated the exact source checkout with Linux Python 3.12.16 and existing dependencies. This refresh changes documentation and contribution guidance only; the Python package version, runtime implementation, rule registry, contracts, test fixtures and CI workflows remain unchanged.
+
+| Check | Observed result |
+|---|---|
+| Full regression suite from the updated checkout | 24/24 offline tests passed |
+| Source modeling demo | All five synthetic gates approved; conceptual DOT generated |
+| Engineering demo | Phases 1–9 approved on synthetic evidence; SQL generated; phase 10 and 11 not approved without actual MySQL evidence |
+| Runtime JSON Schema meta-validation | 14/14 schemas valid under Draft 2020-12 |
+| Requirements traceability | 62 unique requirement groups; references cover all 11 implemented engineering rule IDs and all 24 existing named test methods |
+| Relative Markdown link and anchor check | Local paths and section fragments verified (external URLs not checked) |
+| Runtime changes | No changes to source code, tests or CI execution definitions relative to the previous v0.2.0 archive |
+
+This is a documentation consistency check, not additional functional capability or test breadth. See the [traceability matrix](requirements-traceability.md) for direct offline test coverage, indirect demo evidence, missing dedicated tests, operator responsibilities and planned requirements. Actual MySQL execution, live-backed delivery and live LLM evaluations were not performed in this refresh. Their status is unchanged.

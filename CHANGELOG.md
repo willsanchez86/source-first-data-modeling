@@ -1,5 +1,12 @@
 # Changelog
 
+## Documentation refresh for 0.2.0
+
+- Added a requirement-to-code, gate/rule and test-evidence traceability matrix, with known gaps and unrun verification identified explicitly.
+- Expanded the architecture for both workflow subsystems and aligned the consolidated specification roadmap and public release checklist to the implemented slice.
+- Added README implementation/verification status and cross-links across methodology, engineering, verification and traceability.
+- Documentation-only update; unchanged Python package version, runtime code, rules, contracts, test fixtures and workflows.
+
 ## 0.2.0 — schema-engineering implementation
 
 - Added a separate engineering workspace and phases 6–11 command group, preserving the original source-only workflow.

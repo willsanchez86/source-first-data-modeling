@@ -40,15 +40,29 @@ flowchart TD
 | 10. MySQL verification | Real disposable-instance tests, metadata and test reports |
 | 11. Delivery | Verified physical ERD, schema explorer and SQL package |
 
-Each phase has automated checks and an explicit human approval. Semantic review can be human-only or assisted by an external LLM. Failed checks and outdated approvals prevent progression. Observations from a sample are never treated as proof of universal business rules.
+The phase gates have automated checks and require explicit human approval. Semantic review can be human-only or assisted by an external LLM. Failed checks and outdated approvals prevent progression. Observations from a sample are never treated as proof of universal business rules.
+
+## Implementation and verification status
+
+| Phases | Capability | Current evidence |
+| --- | --- | --- |
+| 1–5 | Source modeling | Implemented; offline synthetic tests passed |
+| 6–7 | Source/target integration and bounded FD discovery | Implemented for supported exact mappings and candidate review; offline tested |
+| 8–9 | 3NF synthesis, physical MySQL DDL and fixture transforms | Implemented within documented proof/type and additive migration limits; offline tested |
+| 10 | Actual MySQL execution and constraint verification | Implemented; real-instance CI scenarios supplied, not yet run here |
+| 11 | Metadata-derived ERD, HTML explorer and release candidate | Implemented; complete live-backed package awaits phase 10 |
+
+The current release passed 24 offline tests and validates 14 JSON Schema contracts. The synthetic workflow reaches phase 9; phases 10–11 correctly block without a current actual MySQL verification result. No live LLM review, real-domain generalization or production-safety claim is made.
+
+See [verification results](docs/verification.md) and [requirements traceability](docs/requirements-traceability.md) for the boundary between the full specification, executable code and demonstrated evidence.
 
 ## Features
 
 - **Source evidence:** preserve original bytes from JSON, NDJSON, CSV, and explicit public HTTPS GET requests, with provenance and SHA-256 integrity checks.
-- **Structural profiling:** measure types, missingness, nulls, distinct values, nested structures, array duplicates, and more without assuming a data model.
-- **Modeling tests:** evaluate candidate keys, scoped references, and observed cardinalities against source records.
+- **Profiling and modeling tests:** measure types, missingness, nulls, distinct values, nested structures and array duplicates; evaluate candidate keys, scoped references and observed cardinalities against source records.
 - **Quality gates:** validate artifacts against JSON Schema, recompute measurements, bind reviews and approvals to current evidence, and test against reserved holdout data.
 - **LLM-assisted review:** use versioned review prompts, evidence references, and an offline evaluation benchmark without depending on a particular model provider.
+- **Relational engineering:** build explicit multi-source mappings, review deterministic FD candidates, synthesize bounded 3NF relations, compile additive MySQL DDL and transform test fixtures; verify and package on a disposable server.
 
 ## Quick start
 
@@ -132,7 +146,8 @@ Follow the [user guide](docs/user-guide.md) to complete reviews and approvals, g
 | [Consolidated specification](docs/framework-specification.md) | End-to-end design target and requirements not yet fully implemented |
 | [Source adapters](docs/adapters.md) | Supported formats and adding new sources |
 | [Evaluations](docs/evaluations.md) | LLM review, benchmark scoring, and calibration |
-| [Architecture](docs/architecture.md) | Package internals, contracts, gates, and limitations |
+| [Architecture](docs/architecture.md) | Both workflow subsystems, module responsibilities, contracts, gates and limitations |
+| [Requirements traceability](docs/requirements-traceability.md) | Requirement-to-code/rule/test coverage and explicit remaining gaps |
 | [Verification](docs/verification.md) | Tests performed and what they establish |
 | [Roadmap and release checklist](docs/release-checklist.md) | Validation priorities and publication checks |
 
@@ -140,7 +155,7 @@ Follow the [user guide](docs/user-guide.md) to complete reviews and approvals, g
 
 The toolkit includes source discovery and an initial bounded relational schema-engineering implementation. It generates 3NF relations relative to reviewed functional dependencies, with a BCNF report and unverified 4NF/5NF status. It supports additive brownfield changes, exact identity lookups and multiple source models; it is not a production synchronization engine or universal normalization certificate. The current acquisition implementation processes local exports and individual public HTTPS GETs; use authorized external collectors for authenticated APIs, pagination, databases, and streams.
 
-The offline workflow has been tested with synthetic data. Actual MySQL verification is implemented but was not run during assembly of this release; CI includes greenfield and additive brownfield jobs to execute it. Independent real-world validation, live LLM evaluation, performance benchmarking, and production security assessment remain open work. See [verification](docs/verification.md) and [implementation boundaries](docs/architecture.md#current-limitations).
+The offline workflow has been tested with synthetic data. Actual MySQL verification is implemented but was not run during assembly of this release; CI includes greenfield and additive brownfield jobs to execute it. Independent real-world validation, live LLM evaluation, performance benchmarking, and production security assessment remain open work. See [verification](docs/verification.md), [implementation boundaries](docs/architecture.md#current-limitations) and the [roadmap](docs/release-checklist.md).
 
 Keep raw records, credentials, private workspaces, and review packets outside public Git. See [security and responsible use](SECURITY.md).
 

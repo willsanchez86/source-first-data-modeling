@@ -5,7 +5,7 @@
 
 **Specification revision:** 0.2 — proposed for review · December 15, 2026
 
-This is the consolidated end-to-end design target. It preserves the original source-discovery discipline. The repository now includes an initial executable implementation of phases 6–11; not every requirement in this specification is implemented. See [Engineering guide](engineering.md) for the precise supported scope, verification status, and remaining gaps. Section 13 describes the original planning baseline, not the current code.
+This is the consolidated end-to-end design target. It preserves the original source-discovery discipline. The repository now includes an initial executable implementation of phases 6–11; not every requirement in this specification is implemented. See [Engineering guide](engineering.md) for the precise supported scope, verification status, and remaining gaps. Section 13 summarizes the present implementation and its remaining design targets; detailed status is maintained in the [requirements traceability matrix](requirements-traceability.md) and the [release roadmap](release-checklist.md).
 
 ## Contents
 
@@ -658,19 +658,17 @@ Benchmark the LLM against independently labeled cases, hold out an unseen set, r
 
 ### Current implementation and intended increments
 
-The previously delivered package includes baseline source capture/import, structural profiling, explicit key and binary relationship tests, source-model catalogs, five approval gates, external LLM review rubrics and an offline benchmark scaffold. It generates a conceptual DOT diagram. It does not yet contain the phases 6–11 implementation described here, scalable dependency discovery/normalization, full identity-resolution execution, MySQL generation or verified migration/ERD export. The live repository has not been re-audited for this revision.
+v0.2.0 contains the original source modeling core plus an initial bounded schema-engineering implementation of phases 6–11. Offline regression and synthetic example runs establish the supported source and engineering path through phase 9; actual MySQL execution and the complete live-backed delivery path have not yet been run in this release assembly. The full framework described here remains the intended standard, not a claim that every requirement is implemented.
 
-Implement incrementally:
-
-| Milestone | Build and acceptance evidence |
+| Milestone | Current implementation and next acceptance evidence |
 | --- | --- |
-| A — Discovery and integration | Run phases 1–5 on real source records; close/document coverage gaps. Implement phase 6 intake, target snapshot, requirement-origin catalogs, mapping and identity policy; review the first brownfield integration. |
-| B — Relational design | Implement phase 7 bounded FD/key search, approximate error metrics, triage/review and phase 8 deterministic 3NF/BCNF checks and synthesis/decomposition. Independently validate proofs and baseline comparison on gold fixtures; expose unsupported higher forms as unverified. |
-| C — Physical implementation | Implement MySQL-specific rule compiler, deterministic creation/migration scripts, mapping execution, identity crosswalk persistence and synchronization semantics. Test constrained supported transformation operators and explicit extension adapters. |
-| D — Verification | Run clean and brownfield test environments, real mapped data, recovery, all mandatory constraints and baseline regression gates. Do not label a schema verified until actual execution succeeds. |
-| E — Delivery and generalization | Deliver physical ERD and package as specified in phase 11; evaluate unrelated source types/domains, then extend higher-form reasoning, streaming, providers and dialects. |
+| A — Discovery | Source-only capture, profiling, catalogs, holdout gate and DOT implemented; apply to authorized real source evidence and review sampling adequacy. |
+| B — Integration and relational design | Phase 6 mapping/exact identity and requirement fixtures, phase 7 bounded FD discovery/triage, phase 8 3NF synthesis/proofs implemented as a bounded subset. Complete additional real-domain and gold proof cases. |
+| C — Physical implementation and verification | Additive MySQL generation and executable test-batch transformations tested offline. The real-server verification and package paths are implemented but not live-verified here. Run greenfield and brownfield CI, verify actual metadata, constraints, transformed data and generated diagrams. |
+| D — Broader relational and runtime capabilities | Persistent runtime crosswalks, conflict/authority history, general synchronization, generalized migrations and recovery, baseline rule comparisons, higher normal forms and broader representations remain planned. Expand against measured pilot needs. |
+| E — Evaluation and generalization | Existing deterministic regressions and synthetic semantic benchmark are scaffolding. Independent real-source trials, held-out actual LLM/human evaluations, performance measurement, security assessment and compatibility policy remain open. |
 
-First implementation priorities are the minimum executable vertical slice and one actual integration. General-purpose dependency mining on wide relations, proof algorithms beyond FDs, a secure transformation language, migration automation, interactive diagrams and calibrated semantic evaluation are substantial work. Estimate milestones after defining supported input limits, mapping operators, migration classes, representative datasets and required proof coverage. Do not claim support for all relational design cases from a synthetic demo.
+See the [implementation roadmap](release-checklist.md#implementation-roadmap), [requirements traceability](requirements-traceability.md) and [verification evidence](verification.md) for maintenance of current milestones, explicit gaps and test status. Do not claim support for all relational design cases from a synthetic demo. Estimate further milestones only after defining supported input limits, migration classes, mapping operators, representative datasets and proof coverage.
 
 ### First real-world pilot
 
@@ -678,7 +676,7 @@ First implementation priorities are the minimum executable vertical slice and on
 2. Run phases 1–5 with the original source-only inputs, expanding samples and reserving independent holdouts as required. Resolve documented collection gaps before unconditional approval; existing toolkit limitations should be reported and supplemented with reviewed source evidence.
 3. Complete the phase-6 workflow against the real target schema and necessary authorized reference records, after phase 5 approval. Define application requirements only at this point; test source-to-target concept and record mappings and explicitly capture requirement-only entities.
 4. Review results, dependency implications, tool gaps and operator effort; revise the specification only where the pilot demonstrates a problem. Do not start building all later phases solely on hypothetical use cases.
-5. Use the pilot's approved integration artifacts as the first acceptance case for milestone B and later MySQL execution; keep private records and target schemas outside public Git. Use synthetic cases for public examples and CI.
+5. Use the pilot's approved integration artifacts as a real-world acceptance case for milestones B and C; keep private records and target schemas outside public Git. Use synthetic cases for public examples and CI.
 
 This proposed specification is the baseline for review, not authorization to change any live database. Project-specific pilot artifacts and results should remain separate from the source- and dialect-agnostic core.
 

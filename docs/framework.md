@@ -96,9 +96,9 @@ Entity discovery and relationship discovery may require iteration between phases
 
 **Gate:** Source coverage reconciled; every accepted entity and relationship traceable; holdout results documented; unexplained loss or ambiguity resolved or explicitly recorded; no unsupported universal rules; reviewer approves or marks blocked.
 
-## 4. Handoff to relational schema design (outside this framework)
+## 4. Handoff to relational schema engineering
 
-After approval, introduce application requirements, existing systems and cross-source integration constraints in a separate design stage. Derive the logical model by testing functional, multivalued and join dependencies against domain semantics; document candidate keys, lossless decomposition and dependency preservation. Target 3NF/BCNF and assess higher normal forms where dependencies warrant them. Then select MySQL types, constraints, indexes, load strategies and migrations. Verify integrity, source-to-target coverage and operational behavior separately. Sample-based discovery alone cannot certify normal forms or standards compliance.
+After approval, introduce application requirements, existing systems and cross-source integration constraints in a separate design stage. The companion [engineering workflow](engineering.md) implements a bounded version of phases 6–11 of the [consolidated specification](framework-specification.md); this source-only methodology remains independent of that extension. Derive the logical model by testing functional, multivalued and join dependencies against domain semantics; document candidate keys, lossless decomposition and dependency preservation. Target 3NF/BCNF and assess higher normal forms where dependencies warrant them. Then select MySQL types, constraints, indexes, load strategies and migrations. Verify integrity, source-to-target coverage and operational behavior separately. Sample-based discovery alone cannot certify normal forms or standards compliance.
 
 ## 5. Reusable artifact layout
 
