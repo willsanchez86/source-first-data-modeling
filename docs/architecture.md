@@ -1,3 +1,5 @@
+> **Engineering extension:** This document describes the original source-discovery core. For the added integration, dependency discovery, normalization, MySQL and delivery modules, see [Engineering guide](engineering.md). Any old statements excluding schema generation refer to phases 1–5, not the new command group.
+
 # Architecture and implementation boundaries
 
 SFDM keeps collection, analysis, modeling, and approval separate. The source and target database are not dependencies of the core package.

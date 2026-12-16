@@ -1,3 +1,5 @@
+> This guide covers the source-only phases 1–5. Continue with the [Engineering guide](engineering.md) after current phase 5 approvals.
+
 # User guide
 
 Follow this guide to build a source conceptual model from your own data. Each phase ends with checks, review, and approval before the next phase begins. For a working example without real data, start with the [README quick start](../README.md#quick-start).

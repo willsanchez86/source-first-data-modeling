@@ -43,6 +43,8 @@ Example structure (placeholders are not a valid completed review):
 
 Include **all** phase dimensions exactly once. References can be artifact pointers (plan, profile, entities, relationships, model or checks, as available) or `{ "capture_id": "actual ID", "pointer": "/actual/path" }`. No invented references or prefilled passes.
 
+For phases 6–11, use the [engineering guide](engineering.md#external-model-review-optional) and its dedicated contract. Target and application requirements are only introduced after the independent source-discovery gates.
+
 The default evaluation policy is fail-closed on a non-pass; it is an initial qualitative policy, not a calibrated accuracy threshold.
 
 ### Human-only mode
@@ -51,7 +53,7 @@ The default evaluation policy is fail-closed on a non-pass; it is an initial qua
 
 ## Reviewer benchmark
 
-`evaluations/fixtures/cases.json` has eight synthetic challenge descriptions with expected `pass`, `fail` or `uncertain` labels. These test reviewer reasoning about unsupported claims, ambiguity, missing evidence, prompt injection, valid observations and holdout leakage. They are not a comprehensive or empirically calibrated benchmark. Keep expected labels away from the model being evaluated:
+`evaluations/fixtures/cases.json` has 16 synthetic challenge descriptions (eight source-discovery and eight schema-engineering cases) with expected `pass`, `fail` or `uncertain` labels. These test reviewer reasoning about unsupported claims, ambiguity, missing evidence, prompt injection, valid observations and holdout leakage. They are not a comprehensive or empirically calibrated benchmark. Keep expected labels away from the model being evaluated:
 
 ```bash
 python evaluations/score.py export > reviewer-challenges.json
