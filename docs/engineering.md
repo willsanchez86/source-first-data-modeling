@@ -2,7 +2,7 @@
 
 Use the existing five-phase workflow to identify entities and relationships **before** considering target tables or application requirements. The engineering workspace is separate: upstream source approvals are prerequisites, and changes to upstream evidence, code, configuration or approvals invalidate dependent approvals.
 
-The [consolidated specification](framework-specification.md) is the design target. This release implements a bounded subset; it does not certify every normal form or automate production ETL.
+The [consolidated specification](framework-specification.md) is the design target. This release implements a bounded subset; it does not certify every normal form or automate production ETL. See [architecture](architecture.md) for actual components/artifacts, [requirements traceability](requirements-traceability.md) for coverage and [verification](verification.md) for test evidence.
 
 ## Quick start: run the complete offline example
 
