@@ -1,0 +1,17 @@
+{
+  "catalog_version": "0.2",
+  "scope": "Implemented checks; this registry documents built-in Python rules rather than a pluggable execution engine.",
+  "rules": [
+    {"id":"INT-001","phase":6,"severity":"blocking","rule":"Approved source models and exhaustive entity/path dispositions","exceptions":"none"},
+    {"id":"INT-002","phase":6,"severity":"blocking","rule":"Existing target read-only, exact identity match on unique non-null key","exceptions":"none"},
+    {"id":"FD-001","phase":7,"severity":"blocking","rule":"Configured discovery completed; each un-implied emitted candidate disposed","exceptions":"reviewed low-support/sample-unique categories"},
+    {"id":"FD-002","phase":7,"severity":"blocking","rule":"Approved FD has no conflicting comparable evidence; unresolved requires non-reliance fixture","exceptions":"none"},
+    {"id":"NF-001","phase":8,"severity":"blocking","rule":"Atomic typed non-null facts, 2NF and 3NF relative to approved FDs","exceptions":"unsupported structures block"},
+    {"id":"NF-002","phase":8,"severity":"blocking","rule":"Lossless FD chase, projected FD closure, and test-fixture reconstruction","exceptions":"none"},
+    {"id":"NF-003","phase":8,"severity":"review","rule":"BCNF preferred; 4NF/5NF not claimed","exceptions":"reviewed BCNF reason; higher forms remain unverified"},
+    {"id":"MYSQL-001","phase":9,"severity":"blocking","rule":"Additive DDL with enforced keys, compatible FKs and typed columns","exceptions":"none"},
+    {"id":"MYSQL-002","phase":10,"severity":"blocking","rule":"Real version-matched disposable MySQL test; metadata equality and unchanged baseline","exceptions":"none"},
+    {"id":"MYSQL-003","phase":10,"severity":"blocking","rule":"Actual transformed load, repeat import, negative key/null/FK/check tests and reconciliation","exceptions":"none"},
+    {"id":"REL-001","phase":11,"severity":"blocking","rule":"Physical diagram generated from verified metadata; content-hashed package","exceptions":"none"}
+  ]
+}

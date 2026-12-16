@@ -1,14 +1,14 @@
 # Source-First Data Modeling
 
-Discover the entities, identities, and relationships in a data source before designing a database schema.
+Discover source entities and relationships, design normalized relational schemas, and verify MySQL creation or additive migration scripts before delivery.
 
-Source-First Data Modeling (SFDM) is a Python toolkit for data engineers and architects who need to understand unfamiliar data. It combines reproducible data analysis, evidence-backed modeling, and human approval at each stage. It works independently of your application, target database, and choice of language model.
+Source-First Data Modeling (SFDM) is a Python toolkit for data engineers and architects who need to understand unfamiliar data. It combines reproducible data analysis, evidence-backed modeling, and human approval at each stage. Source discovery is independent of your application, target database, and choice of language model. The optional schema-engineering workflow currently targets MySQL 8.4.
 
 ## Why source-first?
 
 A JSON response or CSV export shows how data is delivered, not necessarily how it should be modeled. An ID may only be unique within a particular context. Two fields with matching values may not represent the same thing. Nested objects may be independent entities, attributes, or relationships.
 
-SFDM helps you investigate those questions using actual source records, rather than starting with an existing schema or assumptions about the domain. The result is a conceptual data model with a documented trail of evidence, decisions, and unresolved questions.
+SFDM helps you investigate those questions using actual source records, rather than starting with an existing schema or assumptions about the domain. The result is an evidence-backed conceptual model that can feed a gated integration, normalization and MySQL verification workflow.
 
 ## How it works
 
@@ -18,7 +18,12 @@ flowchart TD
     B --> C[3. Identify entities]
     C --> D[4. Test relationships]
     D --> E[5. Validate the conceptual model]
-    E -.-> F[Logical and physical schema design]
+    E --> F[6. Integrate source models]
+    F --> G[7. Discover dependencies]
+    G --> H[8. Normalize relations]
+    H --> I[9. Compile MySQL and transforms]
+    I --> J[10. Verify in MySQL]
+    J --> K[11. Generate verified ERD and delivery package]
 ```
 
 | Phase | Output |
@@ -28,6 +33,12 @@ flowchart TD
 | 3. Entity identification | Entity catalog with grain and candidate identities |
 | 4. Relationship identification | Relationship catalog with observed cardinalities |
 | 5. Conceptual model validation | Model, holdout checks, and conceptual diagram |
+| 6. Integration | Source-to-logical mapping, requirements and exact identity rules |
+| 7. Dependency discovery | Deterministic exact/approximate candidates and dispositions |
+| 8. Normalization | Bounded 3NF synthesis, BCNF report, losslessness and dependency preservation |
+| 9. Physical design | MySQL DDL, executable test transforms and expected metadata |
+| 10. MySQL verification | Real disposable-instance tests, metadata and test reports |
+| 11. Delivery | Verified physical ERD, schema explorer and SQL package |
 
 Each phase has automated checks and an explicit human approval. Semantic review can be human-only or assisted by an external LLM. Failed checks and outdated approvals prevent progression. Observations from a sample are never treated as proof of universal business rules.
 
@@ -78,6 +89,17 @@ dot -Tsvg workspace-demo/artifacts/conceptual.dot -o conceptual.svg
 
 Use a fresh workspace for each demo run.
 
+## Generate a normalized MySQL schema
+
+After installation, run the synthetic engineering demo:
+
+```bash
+python examples/run_engineering_demo.py --workspace workspace-engineering-demo
+sfdm -w workspace-engineering-demo/integration engineer status
+```
+
+The offline demo generates `workspace-engineering-demo/integration/artifacts/schema.sql` and passes the first nine gates on synthetic evidence. Phases 10–11 require real MySQL execution. To run those, install the optional MySQL connector with `python -m pip install '.[mysql]'`, install Graphviz, and follow the [engineering guide](docs/engineering.md). Use a disposable test database; no production deployment is automated.
+
 ## Use your own data
 
 Create a workspace and declare the source resources, sampling targets, and review mode in its `plan.json`. Start with the [example plan](examples/plan.template.json).
@@ -105,7 +127,9 @@ Follow the [user guide](docs/user-guide.md) to complete reviews and approvals, g
 | Guide | What it covers |
 | --- | --- |
 | [User guide](docs/user-guide.md) | Installation, commands, and the full five-phase workflow |
-| [Framework](docs/framework.md) | Methodology, evidence rules, and phase acceptance criteria |
+| [Framework](docs/framework.md) | Source-only methodology, evidence rules, and phase 1–5 acceptance criteria |
+| [Engineering guide](docs/engineering.md) | Executable phases 6–11, configuration, MySQL and boundaries |
+| [Consolidated specification](docs/framework-specification.md) | End-to-end design target and requirements not yet fully implemented |
 | [Source adapters](docs/adapters.md) | Supported formats and adding new sources |
 | [Evaluations](docs/evaluations.md) | LLM review, benchmark scoring, and calibration |
 | [Architecture](docs/architecture.md) | Package internals, contracts, gates, and limitations |
@@ -114,9 +138,9 @@ Follow the [user guide](docs/user-guide.md) to complete reviews and approvals, g
 
 ## Scope and limitations
 
-The toolkit is designed for source discovery and conceptual modeling, not production ETL, SQL schema generation, or database normalization. The current implementation processes local exports and individual public HTTPS GETs; use authorized external collectors for authenticated APIs, pagination, databases, and streams.
+The toolkit includes source discovery and an initial bounded relational schema-engineering implementation. It generates 3NF relations relative to reviewed functional dependencies, with a BCNF report and unverified 4NF/5NF status. It supports additive brownfield changes, exact identity lookups and multiple source models; it is not a production synchronization engine or universal normalization certificate. The current acquisition implementation processes local exports and individual public HTTPS GETs; use authorized external collectors for authenticated APIs, pagination, databases, and streams.
 
-The workflow has been tested with synthetic data. Independent validation across real-world domains, live LLM evaluation, performance benchmarking, and production security assessment remain open work. See [verification](docs/verification.md) and [implementation boundaries](docs/architecture.md#current-limitations).
+The offline workflow has been tested with synthetic data. Actual MySQL verification is implemented but was not run during assembly of this release; CI includes greenfield and additive brownfield jobs to execute it. Independent real-world validation, live LLM evaluation, performance benchmarking, and production security assessment remain open work. See [verification](docs/verification.md) and [implementation boundaries](docs/architecture.md#current-limitations).
 
 Keep raw records, credentials, private workspaces, and review packets outside public Git. See [security and responsible use](SECURITY.md).
 

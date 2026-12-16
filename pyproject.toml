@@ -4,14 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "source-first-data-modeling"
-version = "0.1.0a1"
-description = "Evidence-first source discovery and gated conceptual data modeling"
+version = "0.2.0"
+description = "Source-first discovery, relational modeling and gated MySQL schema engineering"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["jsonschema>=4.18,<5"]
-classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Database"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Database"]
+
+[project.optional-dependencies]
+mysql = ["mysql-connector-python>=9.2,<10"]
 
 [project.scripts]
 sfdm = "source_first.cli:main"
@@ -20,4 +23,4 @@ sfdm = "source_first.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-source_first = ["contracts/*.json", "prompts/*.md"]
+source_first = ["contracts/*.json", "prompts/*.md", "engineering/*.json"]

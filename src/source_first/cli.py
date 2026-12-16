@@ -44,6 +44,14 @@ def main(argv=None):
     s=sub.add_parser('evidence'); s.add_argument('capture_id'); s.add_argument('pointer',nargs='?',default=''); s.add_argument('--holdout',action='store_true',help='Explicitly inspect reserved sample after phase 4 approval')
     s=sub.add_parser('diagram',help='Generate conceptual Graphviz DOT after phase 5 approval'); s.add_argument('--out',type=Path,required=True)
     sub.add_parser('status',help='Show current approval validity for all five phases')
+    # Dispatch the second command group before argparse handles its nested flags.
+    args=list(sys.argv[1:] if argv is None else argv)
+    if "engineer" in args:
+        i=args.index("engineer")
+        if i==0 or (i==2 and args[0] in ("-w","--workspace")):
+            from .engineering.cli import main as engineering_main
+            return engineering_main(Path(args[1]) if i==2 else Path("workspace"),args[i+1:])
+    sub.add_parser("engineer",help="Integration, normalization, MySQL verification and ERD (phases 6–11)")
     a=p.parse_args(argv); root=a.workspace
     try:
         if a.cmd=='init': init(root); print(f'Initialized {root}; edit plan.json before capture.'); return 0
