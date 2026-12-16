@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "target-snapshot",
+  "type": "object",
+  "properties": {
+    "tables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "nullable": {
+                  "type": "boolean"
+                },
+                "collation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "default": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "extra": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "nullable",
+                "collation",
+                "default",
+                "extra"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "primary_key": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "unique_keys": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": false
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "foreign_keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": false
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target_columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": false
+                },
+                "on_delete": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "on_update": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "columns",
+                "target",
+                "target_columns",
+                "on_delete",
+                "on_update"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "engine": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "indexes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "ddl": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "columns",
+          "primary_key",
+          "unique_keys",
+          "foreign_keys",
+          "engine",
+          "collation",
+          "indexes",
+          "checks",
+          "ddl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "tables",
+    "version"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "engineering-approval",
+  "type": "object",
+  "properties": {
+    "phase": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 11
+    },
+    "gate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "phase",
+    "gate_sha256",
+    "reviewer",
+    "note",
+    "approved_at"
+  ],
+  "additionalProperties": false
+}
